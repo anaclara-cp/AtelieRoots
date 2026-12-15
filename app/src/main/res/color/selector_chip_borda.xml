@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Borda do chip: marrom quando marcado, bege quando não -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/marrom_escuro" android:state_checked="true" />
+    <item android:color="@color/contorno" />
+</selector>
