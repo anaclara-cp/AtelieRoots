@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Detalhe do produto: toolbar, conteúdo rolável e rodapé fixo com "Adicionar à sacola" -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz_produto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bege_claro"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:menu="@menu/menu_produto"
+        app:navigationContentDescription="@string/voltar"
+        app:navigationIcon="@drawable/ic_arrow_back" />
+
+    <!-- Conteúdo rolável: termina em cima do rodapé, então nada fica escondido -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/barra_inferior"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="24dp">
+
+            <!-- Foto na largura toda, sem moldura. A altura vem da proporção:
+                 4:5 em pé e mais "baixa" com o celular deitado (res/values-land/strings.xml) -->
+            <ImageView
+                android:id="@+id/img_produto"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@color/branco"
+                android:contentDescription="Foto do produto"
+                android:scaleType="centerCrop"
+                app:layout_constraintDimensionRatio="@string/proporcao_foto_detalhe"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Coluna de informações, com largura máxima em telas largas -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/margem_lateral"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="@dimen/margem_lateral"
+                android:orientation="vertical"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/img_produto"
+                app:layout_constraintWidth_max="600dp">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_categoria"
+                    style="@style/Widget.Atelie.Chip.Info"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Categoria" />
+
+                <TextView
+                    android:id="@+id/tv_nome_produto"
+                    style="@style/Texto.Titulo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Produto"
+                    android:textSize="24sp" />
+
+                <TextView
+                    android:id="@+id/tv_preco_produto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="R$ 0,00"
+                    android:textColor="@color/laranja_queimado"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <!-- Escolha do tamanho (os chips são criados no código, conforme o produto) -->
+                <TextView
+                    style="@style/Texto.Secao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:text="Tamanho" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chips_tamanho_produto"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
+
+                <!-- Quantidade: − 1 + -->
+                <TextView
+                    style="@style/Texto.Secao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Quantidade" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_menos"
+                        style="@style/Widget.Atelie.BotaoIcone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/diminuir"
+                        app:icon="@drawable/ic_remove" />
+
+                    <TextView
+                        android:id="@+id/tv_quantidade"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minWidth="40dp"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/carvao"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_mais"
+                        style="@style/Widget.Atelie.BotaoIcone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:contentDescription="@string/aumentar"
+                        app:icon="@drawable/ic_add" />
+                </LinearLayout>
+
+                <TextView
+                    style="@style/Texto.Secao"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Descrição" />
+
+                <TextView
+                    android:id="@+id/tv_descricao"
+                    style="@style/Texto.Corpo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Descrição do produto" />
+
+                <!-- Ações secundárias (Intents implícitas) lado a lado -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+                    <!-- baselineAligned=false + altura match_parent: os dois botões ficam
+                         alinhados e com a mesma altura mesmo se um texto quebrar em 2 linhas -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_compartilhar"
+                        style="@style/Widget.Atelie.Botao.Secundario"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="Compartilhar"
+                        android:textSize="14sp"
+                        app:icon="@drawable/ic_share"
+                        app:iconGravity="textStart"
+                        app:iconPadding="6dp"
+                        app:iconSize="18dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_falar_artesa"
+                        style="@style/Widget.Atelie.Botao.Secundario"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:text="Falar com a artesã"
+                        android:textSize="14sp"
+                        app:icon="@drawable/ic_phone"
+                        app:iconGravity="textStart"
+                        app:iconPadding="6dp"
+                        app:iconSize="18dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Rodapé fixo -->
+    <LinearLayout
+        android:id="@+id/barra_inferior"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/bege_claro"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <com.google.android.material.divider.MaterialDivider
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:dividerColor="@color/contorno" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_adicionar_sacola"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/margem_lateral"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="@dimen/margem_lateral"
+            android:layout_marginBottom="12dp"
+            android:text="Adicionar à sacola"
+            app:icon="@drawable/ic_shopping_bag"
+            app:iconGravity="textStart" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Um item da sacola: foto, nome, tamanho, preço unitário, quantidade (− +), subtotal e remover -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/img_item_sacola"
+            android:layout_width="88dp"
+            android:layout_height="0dp"
+            android:background="@color/branco"
+            android:contentDescription="Foto do produto"
+            android:scaleType="centerCrop"
+            app:layout_constraintDimensionRatio="3:4"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearance.Atelie.Foto" />
+
+        <TextView
+            android:id="@+id/tv_nome_sacola"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="4dp"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:text="Nome"
+            android:textColor="@color/carvao"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/btn_remover"
+            app:layout_constraintStart_toEndOf="@id/img_item_sacola"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tv_preco_unit"
+            style="@style/Texto.Secundario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="R$ 0,00 cada"
+            android:textSize="13sp"
+            app:layout_constraintEnd_toEndOf="@id/tv_nome_sacola"
+            app:layout_constraintStart_toStartOf="@id/tv_nome_sacola"
+            app:layout_constraintTop_toBottomOf="@id/tv_nome_sacola" />
+
+        <!-- Botão para trocar o tamanho -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_tamanho"
+            style="@style/Widget.Atelie.Botao.Tonal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Tamanho M"
+            android:textSize="13sp"
+            app:icon="@drawable/ic_arrow_drop_down"
+            app:iconGravity="end"
+            app:iconPadding="2dp"
+            app:layout_constraintStart_toStartOf="@id/tv_nome_sacola"
+            app:layout_constraintTop_toBottomOf="@id/tv_preco_unit" />
+
+        <!-- Remover (borda vermelha discreta) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_remover"
+            style="@style/Widget.Atelie.BotaoIcone.Remover"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/remover_item"
+            app:icon="@drawable/ic_delete"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <!-- A linha de quantidade fica abaixo da foto e do botão de tamanho (o que for mais baixo) -->
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/barreira_topo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="img_item_sacola,btn_tamanho" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_menos_sacola"
+            style="@style/Widget.Atelie.BotaoIcone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:contentDescription="@string/diminuir"
+            app:icon="@drawable/ic_remove"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/barreira_topo" />
+
+        <TextView
+            android:id="@+id/tv_qtd_sacola"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:minWidth="40dp"
+            android:text="1"
+            android:textColor="@color/carvao"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="@id/btn_menos_sacola"
+            app:layout_constraintStart_toEndOf="@id/btn_menos_sacola"
+            app:layout_constraintTop_toTopOf="@id/btn_menos_sacola" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_mais_sacola"
+            style="@style/Widget.Atelie.BotaoIcone"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/aumentar"
+            app:icon="@drawable/ic_add"
+            app:layout_constraintBottom_toBottomOf="@id/btn_menos_sacola"
+            app:layout_constraintStart_toEndOf="@id/tv_qtd_sacola"
+            app:layout_constraintTop_toTopOf="@id/btn_menos_sacola" />
+
+        <TextView
+            android:id="@+id/tv_subtotal"
+            style="@style/Texto.Preco"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="R$ 0,00"
+            app:layout_constraintBottom_toBottomOf="@id/btn_menos_sacola"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btn_menos_sacola" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>

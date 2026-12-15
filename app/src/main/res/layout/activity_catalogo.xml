@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Catálogo. CoordinatorLayout + AppBarLayout: a toolbar e os filtros sobem ao rolar a grade
+  e voltam ao rolar para cima (bom com o celular deitado, onde a altura é pequena).
+-->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raiz_catalogo"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bege_claro"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bege_claro"
+        app:liftOnScroll="false">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:layout_scrollFlags="scroll|enterAlways|snap"
+            app:menu="@menu/menu_catalogo"
+            app:navigationContentDescription="@string/voltar"
+            app:navigationIcon="@drawable/ic_arrow_back"
+            app:title="Catálogo" />
+
+        <!-- Filtros -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/margem_lateral"
+            android:paddingEnd="@dimen/margem_lateral"
+            android:paddingBottom="8dp"
+            app:layout_scrollFlags="scroll|enterAlways|snap">
+
+            <!-- Spinner de categoria com borda arredondada e seta (bg_spinner) -->
+            <Spinner
+                android:id="@+id/spinner_categoria"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_spinner"
+                android:contentDescription="Filtrar por categoria"
+                android:minHeight="52dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="44dp"
+                android:popupBackground="@drawable/bg_popup"
+                android:spinnerMode="dropdown" />
+
+            <!-- Tamanhos como Chips (pode marcar mais de um) -->
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chips_tamanho"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                app:chipSpacingHorizontal="8dp"
+                app:singleLine="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_p"
+                    style="@style/Widget.Atelie.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="P" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_m"
+                    style="@style/Widget.Atelie.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="M" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_g"
+                    style="@style/Widget.Atelie.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="G" />
+            </com.google.android.material.chip.ChipGroup>
+
+            <TextView
+                android:id="@+id/tv_resultado_filtro"
+                style="@style/Texto.Secundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Carregando…"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- Grade de produtos (2 colunas em pé, 3 em tela larga) -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler_produtos"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingStart="16dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="24dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <!-- Estado vazio -->
+    <LinearLayout
+        android:id="@+id/layout_vazio"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <ImageView
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:background="@drawable/bg_icone_circulo"
+            android:importantForAccessibility="no"
+            android:padding="24dp"
+            android:src="@drawable/ic_shopping_bag"
+            app:tint="@color/marrom_escuro" />
+
+        <TextView
+            style="@style/Texto.Secao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Nenhum produto encontrado"
+            android:textSize="18sp" />
+
+        <TextView
+            style="@style/Texto.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="Tente outra categoria ou outro tamanho." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_limpar_filtros"
+            style="@style/Widget.Atelie.Botao.Secundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Limpar filtros" />
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

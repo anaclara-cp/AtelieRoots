@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Card de atalho da Home (ícone + título + subtítulo + seta). Reaproveitado 3 vezes com <include>. -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/img_atalho"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_icone_circulo"
+            android:importantForAccessibility="no"
+            android:padding="10dp"
+            android:src="@drawable/ic_grid"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/marrom_escuro" />
+
+        <TextView
+            android:id="@+id/tv_titulo_atalho"
+            style="@style/Texto.Secao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            android:text="Título"
+            app:layout_constraintBottom_toTopOf="@id/tv_sub_atalho"
+            app:layout_constraintEnd_toStartOf="@id/img_seta_atalho"
+            app:layout_constraintStart_toEndOf="@id/img_atalho"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="packed" />
+
+        <TextView
+            android:id="@+id/tv_sub_atalho"
+            style="@style/Texto.Secundario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Subtítulo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="@id/tv_titulo_atalho"
+            app:layout_constraintStart_toStartOf="@id/tv_titulo_atalho"
+            app:layout_constraintTop_toBottomOf="@id/tv_titulo_atalho" />
+
+        <ImageView
+            android:id="@+id/img_seta_atalho"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_chevron_right"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/texto_secundario" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</com.google.android.material.card.MaterialCardView>
