@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colunas da grade do catálogo no celular em pé -->
+    <integer name="colunas_catalogo">2</integer>
+</resources>

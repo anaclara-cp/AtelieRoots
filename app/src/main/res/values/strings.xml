@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Ateliê Roots</string>
+    <!-- O <b> deixa só "Cadastre-se" em negrito -->
+    <string name="link_cadastro">Não tem conta? <b>Cadastre-se</b></string>
+    <string name="voltar">Voltar</string>
+    <string name="favoritar">Favoritar</string>
+    <string name="minha_sacola">Minha sacola</string>
+    <string name="diminuir">Diminuir quantidade</string>
+    <string name="aumentar">Aumentar quantidade</string>
+    <string name="remover_item">Remover item</string>
+    <!-- Proporção da foto no detalhe do produto (em pé) -->
+    <string name="proporcao_foto_detalhe" translatable="false">H,4:5</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Medidas em grade de 8dp -->
+<resources>
+    <dimen name="margem_lateral">24dp</dimen>   <!-- laterais das telas -->
+    <dimen name="espaco_campos">16dp</dimen>    <!-- entre campos -->
+    <dimen name="espaco_pequeno">8dp</dimen>
+    <dimen name="altura_botao">52dp</dimen>
+    <dimen name="canto">16dp</dimen>
+    <dimen name="canto_pequeno">12dp</dimen>
+    <!-- Largura máxima do conteúdo dos formulários (tela deitada/tablet) -->
+    <dimen name="largura_max_conteudo">480dp</dimen>
+</resources>

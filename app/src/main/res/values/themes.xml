@@ -1,0 +1,51 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Tema claro do app, baseado no Material 3, com a paleta do Ateliê Roots -->
+    <style name="Base.Theme.AteliêRoots" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Cores principais -->
+        <item name="colorPrimary">@color/marrom_escuro</item>
+        <item name="colorOnPrimary">@color/branco</item>
+        <item name="colorPrimaryContainer">@color/bege_quente</item>
+        <item name="colorOnPrimaryContainer">@color/carvao</item>
+        <item name="colorSecondary">@color/laranja_queimado</item>
+        <item name="colorOnSecondary">@color/branco</item>
+        <item name="colorSecondaryContainer">@color/bege_chip</item>
+        <item name="colorOnSecondaryContainer">@color/carvao</item>
+        <item name="colorTertiary">@color/ambar_medio</item>
+        <item name="colorError">@color/vermelho_terracota</item>
+
+        <!-- Fundo e superfícies em tons de creme -->
+        <item name="android:colorBackground">@color/bege_claro</item>
+        <item name="colorOnBackground">@color/carvao</item>
+        <item name="colorSurface">@color/bege_claro</item>
+        <item name="colorOnSurface">@color/carvao</item>
+        <item name="colorSurfaceVariant">@color/bege_chip</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorSurfaceContainerLowest">@color/branco</item>
+        <item name="colorSurfaceContainerLow">@color/creme_claro</item>
+        <item name="colorSurfaceContainer">@color/creme_claro</item>
+        <item name="colorSurfaceContainerHigh">@color/creme_claro</item>
+        <item name="colorSurfaceContainerHighest">@color/bege_chip</item>
+        <item name="colorOutline">@color/contorno</item>
+        <item name="colorOutlineVariant">@color/contorno</item>
+        <item name="colorControlNormal">@color/marrom_escuro</item>
+
+        <!-- Snackbar: fundo carvão com texto creme -->
+        <item name="colorSurfaceInverse">@color/carvao</item>
+        <item name="colorOnSurfaceInverse">@color/bege_claro</item>
+        <item name="colorPrimaryInverse">@color/bege_quente</item>
+
+        <!-- Barras do sistema claras -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+
+        <!-- Estilos padrão dos componentes -->
+        <item name="materialButtonStyle">@style/Widget.Atelie.Botao</item>
+        <item name="textInputStyle">@style/Widget.Atelie.TextInput</item>
+        <item name="toolbarStyle">@style/Widget.Atelie.Toolbar</item>
+        <item name="materialCardViewStyle">@style/Widget.Atelie.Card</item>
+        <item name="checkboxStyle">@style/Widget.Material3.CompoundButton.CheckBox</item>
+    </style>
+
+    <style name="Theme.AteliêRoots" parent="Base.Theme.AteliêRoots" />
+</resources>

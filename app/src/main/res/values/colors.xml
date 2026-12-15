@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ateliê Roots — Paleta Principal (mantida) -->
+    <color name="marrom_escuro">#5C3317</color>
+    <color name="laranja_queimado">#C0622A</color>
+    <color name="ambar_medio">#D4894A</color>
+    <color name="bege_quente">#E8C89A</color>
+    <color name="bege_claro">#F5E6D0</color>
+    <color name="branco">#FFFFFF</color>
+    <color name="carvao">#2D1A0E</color>
+
+    <!-- Tons derivados da paleta (mais claros/escuros), sem cores novas -->
+    <color name="creme_claro">#FBF5EC</color>        <!-- bege_claro mais claro: superfícies -->
+    <color name="bege_chip">#EFDDBF</color>          <!-- entre bege_claro e bege_quente: chips -->
+    <color name="contorno">#D3BC9C</color>           <!-- bege_quente escurecido: bordas -->
+    <color name="texto_secundario">#6E5644</color>   <!-- marrom clareado: texto secundário legível -->
+    <color name="terracota_escuro">#A5521F</color>   <!-- terracota escurecida: preço em texto pequeno -->
+    <color name="vermelho_terracota">#A33B26</color> <!-- terracota puxada para o vermelho: remover -->
+
+    <!-- Fundo do ícone do app (launcher) -->
+    <color name="ic_launcher_fundo">@color/bege_claro</color>
+
+    <!-- Aliases para o tema -->
+    <color name="colorPrimary">@color/marrom_escuro</color>
+    <color name="colorPrimaryVariant">@color/laranja_queimado</color>
+    <color name="colorOnPrimary">@color/branco</color>
+    <color name="colorSecondary">@color/ambar_medio</color>
+    <color name="colorBackground">@color/bege_claro</color>
+    <color name="colorSurface">@color/branco</color>
+    <color name="colorOnBackground">@color/carvao</color>
+</resources>

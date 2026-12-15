@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilos reutilizáveis: assim todas as telas ficam com a mesma cara -->
+<resources>
+
+    <!-- ===== Botões (hierarquia) ===== -->
+
+    <!-- Principal: preenchido em marrom, 52dp de altura -->
+    <style name="Widget.Atelie.Botao" parent="Widget.Material3.Button">
+        <item name="android:minHeight">@dimen/altura_botao</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/canto</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+
+    <!-- Secundário: só com borda marrom -->
+    <style name="Widget.Atelie.Botao.Secundario" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">@dimen/altura_botao</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="cornerRadius">@dimen/canto</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/marrom_escuro</item>
+        <item name="iconTint">@color/marrom_escuro</item>
+        <item name="strokeColor">@color/marrom_escuro</item>
+    </style>
+
+    <!-- Botão de ícone com borda (usado no − e + da quantidade) -->
+    <style name="Widget.Atelie.BotaoIcone" parent="Widget.Material3.Button.IconButton.Outlined">
+        <item name="iconTint">@color/marrom_escuro</item>
+        <item name="strokeColor">@color/contorno</item>
+    </style>
+
+    <!-- Remover: borda vermelha discreta -->
+    <style name="Widget.Atelie.BotaoIcone.Remover" parent="Widget.Material3.Button.IconButton.Outlined">
+        <item name="iconTint">@color/vermelho_terracota</item>
+        <item name="strokeColor">@color/vermelho_terracota</item>
+    </style>
+
+    <!-- Botão tonal pequeno (trocar tamanho na sacola) -->
+    <style name="Widget.Atelie.Botao.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="cornerRadius">@dimen/canto_pequeno</item>
+        <item name="android:textColor">@color/carvao</item>
+        <item name="iconTint">@color/marrom_escuro</item>
+    </style>
+
+    <!-- ===== Campos de texto: Outlined com rótulo flutuante ===== -->
+    <style name="Widget.Atelie.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/canto_pequeno</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/canto_pequeno</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/canto_pequeno</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/canto_pequeno</item>
+        <item name="boxStrokeColor">@color/marrom_escuro</item>
+        <item name="boxBackgroundColor">@color/branco</item>
+        <item name="hintTextColor">@color/marrom_escuro</item>
+        <item name="startIconTint">@color/texto_secundario</item>
+        <item name="endIconTint">@color/texto_secundario</item>
+    </style>
+
+    <!-- ===== Toolbar ===== -->
+    <style name="Widget.Atelie.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/bege_claro</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Atelie.TituloToolbar</item>
+        <item name="navigationIconTint">@color/marrom_escuro</item>
+    </style>
+
+    <style name="TextAppearance.Atelie.TituloToolbar" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/marrom_escuro</item>
+    </style>
+
+    <!-- ===== Cards ===== -->
+    <style name="Widget.Atelie.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/branco</item>
+        <item name="strokeColor">@color/contorno</item>
+        <item name="cardCornerRadius">@dimen/canto</item>
+    </style>
+
+    <!-- ===== Chips ===== -->
+
+    <!-- Filtro de tamanho (P/M/G) no catálogo e escolha de tamanho no detalhe -->
+    <style name="Widget.Atelie.Chip.Filtro" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/selector_chip_fundo</item>
+        <item name="chipStrokeColor">@color/selector_chip_borda</item>
+        <item name="android:textColor">@color/carvao</item>
+        <item name="checkedIconTint">@color/marrom_escuro</item>
+        <item name="chipCornerRadius">@dimen/canto_pequeno</item>
+    </style>
+
+    <!-- Etiqueta informativa (categoria), não clicável -->
+    <style name="Widget.Atelie.Chip.Info" parent="Widget.Material3.Chip.Assist">
+        <item name="chipBackgroundColor">@color/bege_chip</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="android:textColor">@color/carvao</item>
+        <item name="chipCornerRadius">@dimen/canto_pequeno</item>
+        <item name="android:clickable">false</item>
+        <item name="android:checkable">false</item>
+    </style>
+
+    <!-- Cantos arredondados do logo -->
+    <style name="ShapeAppearance.Atelie.Logo" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <style name="ShapeAppearance.Atelie.Foto" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/canto_pequeno</item>
+    </style>
+
+    <!-- ===== Tipografia ===== -->
+    <style name="Texto.Titulo" parent="">
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/marrom_escuro</item>
+    </style>
+
+    <style name="Texto.Secao" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/marrom_escuro</item>
+    </style>
+
+    <style name="Texto.Corpo" parent="">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/carvao</item>
+        <item name="android:lineSpacingExtra">4dp</item>
+    </style>
+
+    <style name="Texto.Secundario" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+    </style>
+
+    <!-- Rótulo pequeno em maiúsculas (ex.: categoria no card) -->
+    <style name="Texto.Rotulo" parent="">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <style name="Texto.Preco" parent="">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/terracota_escuro</item>
+    </style>
+</resources>
