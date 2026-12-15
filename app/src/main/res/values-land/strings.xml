@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Celular deitado: foto mais larga que alta para não ocupar a tela toda -->
+    <string name="proporcao_foto_detalhe" translatable="false">H,21:9</string>
+</resources>
